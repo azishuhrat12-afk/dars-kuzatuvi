@@ -1,6 +1,6 @@
 /* Dars kuzatuvi: internetsiz ishlash. Ilova fayllari birinchi ochilishda qurilmaga saqlanadi.
    Fayllar o'zgarganda VERSION ni oshiring: yangi nusxa keyingi ochilishda ishga tushadi. */
-const VERSION = "dars-kuzatuvi-1";
+const VERSION = "dars-kuzatuvi-3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "vendor/jspdf.umd.min.js", "vendor/jspdf.plugin.autotable.min.js",
   "vendor/pdf-font.js", "icons/icon-192.png", "icons/icon-512.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];

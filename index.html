@@ -170,7 +170,7 @@ const blank=()=>({v:4,mv:2,looks:[],id:"o"+Date.now().toString(36)+Math.random()
   info:{school:me.school||"",lang:"o'zbek",lessonType:"yangi mavzu",teacher:"",subject:"",klass:"",onList:"",present:"",topic:"",observer:me.observer||"",obsNo:"1",kind:"rejali",warned:"ha",date:today()},
   bellAt:null,endAt:null,stamps:{},indep:{on:false,since:0,acc:0},counters:{},pause:"",deviation:"",
   seatsN:24,marks:{},sel:null,scores:{},facts:{},safety:false,safetyText:"",strengths:"",growth:"",cause:{},enough:"",reobs:"",talkDate:"",steps:[{a:"",b:"",c:"",d:""},{a:"",b:"",c:"",d:""},{a:"",b:"",c:"",d:""}],tcomment:""});
-let S=blank(),tab="start",openBlocks={},archive=[],confirmReset=false,reportText="";
+let S=blank(),tab="start",openBlocks={},archive=[],confirmReset=false,reportText="",tabY={};
 try{const d=JSON.parse(localStorage.getItem(LS_DRAFT)||"null");if(d&&d.v===4){S=d;
  /* hali boshlanmagan eski qoralama yangi tahrirga o'tadi; boshlangani eski 30 mezon bilan qoladi */
  if(S.mv!==2&&!S.bellAt&&!Object.keys(S.scores||{}).length&&!Object.keys(S.stamps||{}).length){S.mv=2;S.looks=[]}}}catch(e){}
@@ -542,8 +542,8 @@ function setPath(p,v){const k=p.split(".");let o=S;for(let i=0;i<k.length-1;i++)
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset.bind)return;setPath(t.dataset.bind,t.type==="checkbox"?t.checked:t.value);save();if(["pause","deviation","info.present","info.onList"].includes(t.dataset.bind))tabs()});
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset.bind)return;setPath(t.dataset.bind,t.type==="checkbox"?t.checked:t.value);save();if(t.dataset.bind==="safety"||t.tagName==="SELECT")render()});
 const A={
- tab(d){tab=d.t;scrollTo(0,0);if(tab==="crit"&&!Object.keys(openBlocks).length){const b=BL().find(b=>b[5].some(c=>S.scores[c[0]]==null));openBlocks[(b||BLOCKS[0])[0]]=true}render()},
- reset(){if(!confirmReset){confirmReset=true;render();setTimeout(()=>{confirmReset=false},4000);return}S=blank();confirmReset=false;reportText="";save();toast("Toza blank ochildi");render()},
+ tab(d){if(d.t===tab)return;tabY[tab]=scrollY;tab=d.t;if(tab==="crit"&&!Object.keys(openBlocks).length){const b=BL().find(b=>b[5].some(c=>S.scores[c[0]]==null));openBlocks[(b||BLOCKS[0])[0]]=true}render();scrollTo(0,tabY[tab]||0)},
+ reset(){if(!confirmReset){confirmReset=true;render();setTimeout(()=>{confirmReset=false},4000);return}S=blank();confirmReset=false;reportText="";tabY={};save();toast("Toza blank ochildi");render()},
  bell(){S.bellAt=Date.now();S.endAt=null;save();render()},
  end(){S.endAt=Date.now();if(S.indep.on){S.indep.acc+=(Date.now()-S.indep.since)/1000;S.indep.on=false}save();render()},
  resume(){S.endAt=null;save();render()},
